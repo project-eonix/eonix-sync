@@ -6,7 +6,7 @@ edition = "2024"
 [dependencies]
 eonix_hal = { path = "../../eonix_hal" }
 eonix_preempt = { path = "../../eonix_preempt" }
-eonix_spin = { path = "../eonix_spin" }
-eonix_sync_base = { path = "../eonix_sync_base" }
+eonix_spin = { git = "https://github.com/project-eonix/eonix-sync.git" }
+eonix_sync_base = { git = "https://github.com/project-eonix/eonix-sync.git" }
 
 intrusive-collections = "0.9.7"
