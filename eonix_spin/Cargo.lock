@@ -12,4 +12,4 @@ dependencies = [
 [[package]]
 name = "eonix_sync_base"
 version = "0.1.0"
-source = "git+https://github.com/project-eonix/eonix-sync.git#8d6027ad7b16b45298a167cd04cfdd16f67ebe7a"
+source = "git+https://github.com/project-eonix/eonix-sync.git#3678d1c7ca02a69f6adf72ae4ec680c3031cc94e"
