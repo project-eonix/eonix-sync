@@ -28,8 +28,6 @@ pub trait UnlockedContext {
 
 pub struct NoContext;
 
-pub struct DisablePreemption();
-
 //// A spinlock is a lock that uses busy-waiting to acquire the lock.
 /// It is useful for short critical sections where the overhead of a context switch
 /// is too high.
@@ -82,10 +80,12 @@ where
     T: ?Sized,
     R: Relax,
 {
-    pub fn lock_with_context<C>(&self, context: C) -> SpinGuard<'_, T, C, R>
+    pub fn lock_ctx<C>(&self) -> SpinGuard<'_, T, C, R>
     where
         C: SpinContext,
     {
+        let context = C::save();
+
         self.do_lock();
 
         SpinGuard::new(
@@ -96,10 +96,6 @@ where
             },
             context,
         )
-    }
-
-    pub fn lock(&self) -> SpinGuard<'_, T, DisablePreemption, R> {
-        self.lock_with_context(DisablePreemption::save())
     }
 
     pub fn get_mut(&mut self) -> &mut T {
@@ -145,35 +141,6 @@ impl UnlockedContext for NoContext {
     type Relocked = NoContext;
 
     fn relock(self) -> Self::Relocked {
-        self
-    }
-}
-
-impl SpinContext for DisablePreemption {
-    fn save() -> Self {
-        eonix_preempt::disable();
-        Self()
-    }
-
-    fn restore(self) {
-        eonix_preempt::enable();
-    }
-}
-
-impl ContextUnlock for DisablePreemption {
-    type Unlocked = DisablePreemption;
-
-    fn unlock(self) -> Self::Unlocked {
-        eonix_preempt::enable();
-        self
-    }
-}
-
-impl UnlockedContext for DisablePreemption {
-    type Relocked = DisablePreemption;
-
-    fn relock(self) -> Self::Relocked {
-        eonix_preempt::disable();
         self
     }
 }

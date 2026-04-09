@@ -1,6 +1,4 @@
-use super::{
-    ContextUnlock, DisablePreemption, Relax, Spin, SpinContext, SpinRelax, UnlockedContext,
-};
+use super::{ContextUnlock, Relax, Spin, SpinContext, SpinRelax, UnlockedContext};
 use core::{
     marker::PhantomData,
     mem::ManuallyDrop,
@@ -8,7 +6,7 @@ use core::{
 };
 use eonix_sync_base::{NotSend, UnlockableGuard, UnlockedGuard};
 
-pub struct SpinGuard<'a, T, C = DisablePreemption, R = SpinRelax>
+pub struct SpinGuard<'a, T, C, R = SpinRelax>
 where
     T: ?Sized,
     C: SpinContext,
