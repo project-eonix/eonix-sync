@@ -4,9 +4,9 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-eonix_spin = { git = "https://github.com/project-eonix/eonix-sync.git" }
-eonix_sync_base = { git = "https://github.com/project-eonix/eonix-sync.git" }
-eonix_sync_rt = { git = "https://github.com/project-eonix/eonix-sync.git", optional = true }
+eonix_spin = { path = "./eonix_spin" }
+eonix_sync_base = { path = "./eonix_sync_base" }
+eonix_sync_rt = { path = "./eonix_sync_rt", optional = true }
 
 [features]
 default = []

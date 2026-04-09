@@ -11,7 +11,6 @@ checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
 [[package]]
 name = "eonix_spin"
 version = "0.1.0"
-source = "git+https://github.com/project-eonix/eonix-sync.git#a92b3f9ab73ed6656ebfb23bfb46046f04709d22"
 dependencies = [
  "eonix_sync_base",
 ]
@@ -28,12 +27,10 @@ dependencies = [
 [[package]]
 name = "eonix_sync_base"
 version = "0.1.0"
-source = "git+https://github.com/project-eonix/eonix-sync.git#a92b3f9ab73ed6656ebfb23bfb46046f04709d22"
 
 [[package]]
 name = "eonix_sync_rt"
 version = "0.1.0"
-source = "git+https://github.com/project-eonix/eonix-sync.git#a92b3f9ab73ed6656ebfb23bfb46046f04709d22"
 dependencies = [
  "eonix_spin",
  "eonix_sync_base",
