@@ -6,4 +6,8 @@ edition = "2024"
 [dependencies]
 eonix_spin = { git = "https://github.com/project-eonix/eonix-sync.git" }
 eonix_sync_base = { git = "https://github.com/project-eonix/eonix-sync.git" }
-eonix_sync_rt = { git = "https://github.com/project-eonix/eonix-sync.git" }
+eonix_sync_rt = { git = "https://github.com/project-eonix/eonix-sync.git", optional = true }
+
+[features]
+default = []
+rt = [ "dep:eonix_sync_rt" ]
