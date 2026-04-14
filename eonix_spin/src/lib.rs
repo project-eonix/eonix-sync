@@ -6,6 +6,9 @@ use core::cell::UnsafeCell;
 use core::marker::PhantomData;
 use core::sync::atomic::{AtomicBool, Ordering};
 
+#[cfg(feature = "raw-ops")]
+use core::mem::offset_of;
+
 use eonix_sync_base::{Relax, SpinRelax};
 pub use guard::{SpinGuard, UnlockedSpinGuard};
 
@@ -59,6 +62,13 @@ where
             "Spin::take(): Cannot take a locked Spin"
         );
         self.value.into_inner()
+    }
+
+    #[cfg(feature = "raw-ops")]
+    pub unsafe fn ref_from_inner(inner: *mut T) -> *mut Self {
+        unsafe {
+            inner.cast::<u8>().byte_sub(offset_of!(Self, value)).cast()
+        }
     }
 }
 
